@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maslah Ali — Full-Stack Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --paper:#FFFFFF;
+    --ink:#14213D;
+    --ink-soft:#5B6478;
+    --rule:#E4E1D8;
+    --line-work:#2A6F97;     /* professional experience */
+    --line-academic:#C1440E; /* research + education */
+    --line-projects:#E3B23C; /* self-directed projects */
+    --line-skills:#2A9D8F;   /* skills / capability */
+    --radius:10px;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.mono{font-family:'Space Grotesk',sans-serif;}
+  .mono-label{font-family:'IBM Plex Mono',monospace;}
+
+  a{color:inherit;}
+
+  /* ---------- transit nav ---------- */
+  .lineNav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .lineNav__track{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; align-items:center; gap:0;
+    overflow-x:auto;
+    padding:0 24px;
+    scrollbar-width:none;
+  }
+  .lineNav__track::-webkit-scrollbar{display:none;}
+  .lineNav__brand{
+    font-weight:700; font-size:0.95rem; letter-spacing:0.02em;
+    padding:14px 18px 14px 0; white-space:nowrap;
+    border-right:1px solid var(--rule); margin-right:6px;
+  }
+  .lineNav__stop{
+    display:flex; align-items:center; gap:8px;
+    padding:14px 14px; white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem;
+    letter-spacing:0.06em; text-decoration:none; color:var(--ink-soft);
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .lineNav__stop:hover{color:var(--ink); border-color:var(--dot,var(--ink));}
+  .lineNav__dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--dot,var(--ink-soft)); flex:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:var(--maxw); margin:0 auto;
+    padding:64px 24px 40px;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center;
+  }
+  .hero__eyebrow{
+    font-size:0.7rem; letter-spacing:0.12em; color:var(--line-projects);
+    margin:0 0 14px;
+  }
+  .hero__eyebrow::before{content:"● "; }
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.4rem); line-height:1.05; margin:0 0 10px; font-weight:700;
+  }
+  .hero__tagline{
+    font-size:1.05rem; color:var(--ink-soft); margin:0 0 22px; font-weight:500;
+  }
+  .hero__contact{
+    display:flex; flex-wrap:wrap; gap:10px 16px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  .hero__contact span, .hero__contact a{padding-right:16px; border-right:1px solid var(--rule);}
+  .hero__contact span:last-child, .hero__contact a:last-child{padding-right:0; border-right:none;}
+  .hero__contact a{text-decoration:none;}
+  .hero__contact a:hover{color:var(--ink);}
+  .btnRow{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:11px 20px; border-radius:999px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:.03em;
+    text-decoration:none; border:1px solid var(--ink);
+  }
+  .btn--solid{background:var(--ink); color:var(--paper);}
+  .btn--ghost{color:var(--ink);}
+
+  .art{width:100%; height:auto;}
+  .art text{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- sections ---------- */
+  .section{max-width:var(--maxw); margin:0 auto; padding:56px 24px;}
+  .section + .section{border-top:1px solid var(--rule);}
+  .section__eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em;
+    color:var(--ink-soft); margin:0 0 8px; text-transform:uppercase;
+  }
+  .section__eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--accent,var(--ink));}
+  .section__title{font-size:1.6rem; margin:0 0 20px; font-weight:700;}
+
+  .profile p{font-size:1.02rem; color:var(--ink); max-width:70ch;}
+
+  /* ---------- skills ---------- */
+  .skills__group{margin-bottom:18px;}
+  .skills__group h3{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.08em;
+    color:var(--line-skills); margin:0 0 8px; text-transform:uppercase; font-weight:500;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:var(--paper); border:1px solid var(--rule); border-radius:999px;
+    padding:6px 13px; font-size:0.85rem; color:var(--ink);
+  }
+
+  /* ---------- project card ---------- */
+  .project-card{
+    background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--line-projects);
+    border-radius:var(--radius); padding:26px 26px;
+  }
+  .project-card h3{margin:0 0 4px; font-size:1.15rem;}
+  .project-card .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--line-projects);
+    letter-spacing:.05em; text-transform:uppercase;
+  }
+  .project-card ul{margin:14px 0 0; padding-left:18px;}
+  .project-card li{margin-bottom:6px; color:var(--ink);}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative; margin-top:8px;}
+  .timeline::before{
+    content:""; position:absolute; left:15px; top:6px; bottom:6px; width:2px;
+    background:var(--rule);
+  }
+  .stop{position:relative; padding:0 0 34px 46px;}
+  .stop:last-child{padding-bottom:4px;}
+  .stop__dot{
+    position:absolute; left:8px; top:2px; width:16px; height:16px; border-radius:50%;
+    background:var(--paper); border:3px solid var(--dot,var(--line-work));
+  }
+  .stop__num{
+    position:absolute; left:-30px; top:1px; width:26px; text-align:right;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft);
+  }
+  .stop__head{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin-bottom:2px;}
+  .stop__title{font-weight:700; font-size:1.02rem;}
+  .stop__meta{color:var(--ink-soft); font-size:0.9rem;}
+  .stop__dates{
+    margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .stop__intro{font-style:italic; color:var(--ink-soft); font-size:0.92rem; margin:4px 0 8px;}
+  .stop ul{margin:0; padding-left:18px;}
+  .stop li{margin-bottom:5px; font-size:0.94rem;}
+  .stop--academic .stop__dot{border-color:var(--line-academic);}
+
+  /* ---------- education ---------- */
+  .edu-item{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:14px 0; border-bottom:1px solid var(--rule);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-item__degree{font-weight:600;}
+  .edu-item__school{font-style:italic; color:var(--ink-soft); font-size:0.92rem;}
+  .edu-item__years{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--ink-soft);
+  }
+
+  .honors ul{list-style:none; margin:0; padding:0;}
+  .honors li{
+    padding:8px 0; border-bottom:1px solid var(--rule); font-size:0.94rem;
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .honors li:last-child{border-bottom:none;}
+  .honors li::before{content:"—"; color:var(--line-academic);}
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    background:var(--ink); color:var(--paper);
+  }
+  .contact .section__eyebrow{color:#B9C2D6;}
+  .contact h2{color:var(--paper);}
+  .contact-grid{
+    display:flex; flex-wrap:wrap; gap:10px 28px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.85rem;
+  }
+  .contact-grid span, .contact-grid a{padding-right:24px; border-right:1px solid rgba(255,255,255,.25);}
+  .contact-grid span:last-child, .contact-grid a:last-child{padding-right:0; border-right:none;}
+  .contact-grid a{text-decoration:none;}
+  .contact-grid a:hover{color:#fff;}
+  .interchange{display:flex; gap:6px; margin-top:20px;}
+  .interchange span{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  footer.tiny{
+    text-align:center; font-size:0.75rem; color:var(--ink-soft);
+    padding:20px 24px 40px; font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* ---------- reveal ---------- */
+  .js-hidden{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .js-hidden.in{opacity:1; transform:none;}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr; padding-top:44px;}
+    .stop__dates{margin-left:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .js-hidden{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="lineNav" aria-label="Section navigation">
+  <div class="lineNav__track">
+    <span class="lineNav__brand">MA</span>
+    <a class="lineNav__stop" href="#about" style="--dot:var(--ink-soft)"><span class="lineNav__dot"></span>ABOUT</a>
+    <a class="lineNav__stop" href="#skills" style="--dot:var(--line-skills)"><span class="lineNav__dot"></span>SKILLS</a>
+    <a class="lineNav__stop" href="#projects" style="--dot:var(--line-projects)"><span class="lineNav__dot"></span>PROJECTS</a>
+    <a class="lineNav__stop" href="#timeline" style="--dot:var(--line-work)"><span class="lineNav__dot"></span>TIMELINE</a>
+    <a class="lineNav__stop" href="#education" style="--dot:var(--line-academic)"><span class="lineNav__dot"></span>EDUCATION</a>
+    <a class="lineNav__stop" href="#contact" style="--dot:var(--ink)"><span class="lineNav__dot"></span>CONTACT</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="hero__eyebrow mono-label">CURRENTLY TRACKING: NEW OPPORTUNITIES</p>
+    <h1>Maslah Ali</h1>
+    <p class="hero__tagline">Full-Stack Web Developer</p>
+    <div class="hero__contact">
+      <span>Richfield, MN</span>
+      <a href="mailto:maslahs.muse@gmail.com">maslahs.muse@gmail.com</a>
+      <a href="tel:5073233864">507-323-3864</a>
+      <a href="https://linkedin.com/in/maslah-muse" target="_blank" rel="noopener">linkedin.com/in/maslah-muse</a>
+    </div>
+    <div class="btnRow">
+      <a class="btn btn--solid" href="#contact">Get in touch</a>
+      <a class="btn btn--ghost" href="#timeline">See the timeline</a>
+    </div>
+  </div>
+
+  <div>
+    <svg class="art" viewBox="0 0 560 320" role="img" aria-label="Animated diagram of an object being tracked across three cameras">
+      <path id="trackPath" d="M80,230 C150,90 260,40 320,60 C420,95 480,120 500,220 C420,290 160,290 80,230 Z"
+            fill="none" stroke="#D8D3C6" stroke-width="2" stroke-dasharray="5 7"/>
+
+      <!-- camera nodes -->
+      <g fill="none" stroke="#14213D" stroke-width="2">
+        <rect x="58" y="212" width="30" height="22" rx="4"/>
+        <circle cx="73" cy="223" r="6"/>
+        <rect x="305" y="42" width="30" height="22" rx="4"/>
+        <circle cx="320" cy="53" r="6"/>
+        <rect x="484" y="202" width="30" height="22" rx="4"/>
+        <circle cx="499" cy="213" r="6"/>
+      </g>
+      <g class="mono" font-size="11" fill="#5B6478">
+        <text x="52" y="252">CAM_01</text>
+        <text x="296" y="34">CAM_02</text>
+        <text x="472" y="242">CAM_03</text>
+      </g>
+
+      <!-- tracked object + faint trail -->
+      <circle r="5" fill="#E3B23C" opacity="0.35">
+        <animateMotion dur="6s" repeatCount="indefinite" begin="-0.4s">
+          <mpath href="#trackPath"/>
+        </animateMotion>
+      </circle>
+      <circle r="5" fill="#E3B23C" opacity="0.6">
+        <animateMotion dur="6s" repeatCount="indefinite" begin="-0.2s">
+          <mpath href="#trackPath"/>
+        </animateMotion>
+      </circle>
+      <circle r="6" fill="#E3B23C">
+        <animateMotion dur="6s" repeatCount="indefinite">
+          <mpath href="#trackPath"/>
+        </animateMotion>
+      </circle>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" id="about">
+    <p class="section__eyebrow"><span class="dot" style="--accent:var(--ink-soft)"></span>01 — ABOUT</p>
+    <h2 class="section__title">Profile</h2>
+    <div class="profile">
+      <p>I'm a full-stack web developer with real experience building applications, not just class projects. I built web applications and a call center system for Minneapolis Public Housing, and I managed databases and web content for the University of Minnesota College of Pharmacy's Dean's Office. On my own time I taught myself Power BI and built interactive dashboards. I also spent a year researching computer vision at Augsburg, using Python and OpenCV to track objects across multiple cameras. I'm finishing my master's in software engineering now and looking for a software engineering role next.</p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <p class="section__eyebrow"><span class="dot" style="--accent:var(--line-skills)"></span>02 — SKILLS</p>
+    <h2 class="section__title">What I work with</h2>
+
+    <div class="skills__group">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span>
+        <span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Swift</span>
+        <span class="chip">Canvas</span><span class="chip">Qualtrics</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <h3>Frameworks</h3>
+      <div class="chips">
+        <span class="chip">Git/GitHub</span><span class="chip">Visual Studio</span><span class="chip">Xcode</span>
+        <span class="chip">WordPress</span><span class="chip">Drupal</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <h3>Design</h3>
+      <div class="chips">
+        <span class="chip">Graphic Design</span><span class="chip">Web Design and Development</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <h3>Operating Systems</h3>
+      <div class="chips">
+        <span class="chip">Mac OS X</span><span class="chip">Linux</span><span class="chip">Windows</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <h3>Management</h3>
+      <div class="chips">
+        <span class="chip">Collaborative Leadership</span><span class="chip">Team Management</span>
+        <span class="chip">End-to-End Product Design</span><span class="chip">Agile (Taiga)</span>
+      </div>
+    </div>
+    <div class="skills__group">
+      <h3>Tools</h3>
+      <div class="chips">
+        <span class="chip">Microsoft 365 Security</span><span class="chip">Database Management</span>
+        <span class="chip">Excel</span><span class="chip">SharePoint Lists</span><span class="chip">Power BI Dashboards</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <p class="section__eyebrow"><span class="dot" style="--accent:var(--line-projects)"></span>03 — PROJECTS</p>
+    <h2 class="section__title">Self-directed work</h2>
+    <div class="project-card">
+      <p class="tag">Personal Project · Power BI</p>
+      <h3>Personal Finance Dashboard</h3>
+      <ul>
+        <li>Taught myself Power BI and built a dashboard to track my own income, expenses, and budget goals.</li>
+        <li>Pulled in data from Excel and CSV files to show spending trends and compare budget vs. actual amounts.</li>
+        <li>Learned data modeling and dashboard design on my own, just to see if I could build something useful with it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <p class="section__eyebrow"><span class="dot" style="--accent:var(--line-work)"></span>04 — TIMELINE</p>
+    <h2 class="section__title">Experience &amp; research</h2>
+
+    <div class="timeline">
+
+      <div class="stop">
+        <span class="stop__num">01</span>
+        <span class="stop__dot" style="--dot:var(--line-work)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Location Manager</span>
+          <span class="stop__meta">Dollar Thrifty Automotive Group, Columbus, OH</span>
+          <span class="stop__dates">2007 – 2015</span>
+        </div>
+        <p class="stop__intro">Engaged with customers and assisted staff in resolving customer service issues.</p>
+        <ul>
+          <li>Prepared and reviewed various reports to keep track of fleet and daily business.</li>
+          <li>Coordinated and directed lot movements to resolve lot congestion, and fleeted in new vehicles.</li>
+          <li>Inspected returned vehicles and sent damaged cars to repair shops, entering the information in webdocs.</li>
+          <li>Entered invoices into P-Card for reconciliation, and communicated and offered ancillary products to enhance the customer's travel experience.</li>
+          <li>Provided world class customer service while keeping a strong emphasis on selling products.</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <span class="stop__num">02</span>
+        <span class="stop__dot" style="--dot:var(--line-work)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Manager</span>
+          <span class="stop__meta">ABM Aviation, Minneapolis-St. Paul International Airport, MN</span>
+          <span class="stop__dates">2016 – 2020</span>
+        </div>
+        <p class="stop__intro">Provided excellent customer service by finding solutions to customer's needs within established policies and procedures.</p>
+        <ul>
+          <li>Ensured that future schedules were complete (days off, vacations, call-offs are covered, etc.).</li>
+          <li>Worked in the finance department with budget planning, including the introduction of new features to generate more revenue.</li>
+          <li>Effectively coached, counseled, and disciplined employees.</li>
+          <li>Audited and verified cashiers' shift documentation, and maintained communication with other shift managers/supervisors to keep staffing levels optimal.</li>
+          <li>Worked in surveillance at the MSP airport, where I tracked movement through cameras to detect suspicious activity.</li>
+        </ul>
+      </div>
+
+      <div class="stop stop--academic">
+        <span class="stop__num">03</span>
+        <span class="stop__dot" style="--dot:var(--line-academic)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Computer Science Researcher</span>
+          <span class="stop__meta">Augsburg University, Minneapolis, MN</span>
+          <span class="stop__dates">Feb. 2021 – 2022</span>
+        </div>
+        <p class="stop__intro">Research project titled "Tracking Your Every Move."</p>
+        <ul>
+          <li>My research was in the computer vision field, with a focus on object detection and object tracking to predict where a moving object will appear in the next camera.</li>
+          <li>My objective was to study how deep learning could be integrated with the Open-Source Computer Vision Library (OpenCV) to track multiple objects efficiently.</li>
+          <li>I used blob detection with the Python language to predict the movement of an object through multiple cameras.</li>
+          <li>The goal of this research was to develop a machine learning model to track a person or an object across multiple camera screens in real time.</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <span class="stop__num">04</span>
+        <span class="stop__dot" style="--dot:var(--line-work)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Web Design and Development Intern</span>
+          <span class="stop__meta">Minneapolis Public Housing, Minneapolis, MN</span>
+          <span class="stop__dates">May 2022 – Sep. 2022</span>
+        </div>
+        <ul>
+          <li>Built web applications in JavaScript and HTML, using the WordPress framework and Avada themes for the front end.</li>
+          <li>Designed and implemented a call center system to improve the overall client experience.</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <span class="stop__num">05</span>
+        <span class="stop__dot" style="--dot:var(--line-work)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Dean's Office</span>
+          <span class="stop__meta">University of Minnesota College of Pharmacy, Minneapolis, MN</span>
+          <span class="stop__dates">Sep. 2022 – Sep. 2023</span>
+        </div>
+        <ul>
+          <li>Administered a database management system (DMS) for the Dean's office, keeping records updated and organized.</li>
+          <li>Built and updated web content for the College of Pharmacy website, including guidelines, policies, and procedures pages.</li>
+          <li>Provided IT support and troubleshooting for College of Pharmacy staff.</li>
+        </ul>
+      </div>
+
+      <div class="stop">
+        <span class="stop__num">06</span>
+        <span class="stop__dot" style="--dot:var(--line-work)"></span>
+        <div class="stop__head">
+          <span class="stop__title">Bus Driver</span>
+          <span class="stop__meta">Transdev · Metro Mobility, St. Paul, MN</span>
+          <span class="stop__dates">Aug. 2025 – Present</span>
+        </div>
+        <p class="stop__intro">Trains and evaluates drivers on safe operation and passenger care for Metro Mobility's paratransit service.</p>
+        <ul>
+          <li>Follows designated routes and schedules closely while holding to strict safety protocols and traffic regulations.</li>
+          <li>Assists passengers with boarding, riding, and disembarking safely and on time, with attention to riders who need extra care.</li>
+          <li>Performs pre-trip and post-trip vehicle inspections, reports maintenance issues promptly, and keeps vehicles clean and safety equipment ready.</li>
+          <li>Enforces seat belt use and company policy, and stays prepared to respond to emergencies in line with regulatory requirements.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <p class="section__eyebrow"><span class="dot" style="--accent:var(--line-academic)"></span>05 — EDUCATION</p>
+    <h2 class="section__title">Education</h2>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-item__degree">Master of Science, Software Engineering, Computer Science</div>
+        <div class="edu-item__school">University of Minnesota, Twin Cities — College of Science and Engineering</div>
+      </div>
+      <div class="edu-item__years">2022 – Present</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-item__degree">Bachelor of Science, Software Engineering, Minor in Mathematics</div>
+        <div class="edu-item__school">Augsburg University</div>
+      </div>
+      <div class="edu-item__years">2021</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-item__degree">Associate of Applied Science, Radiologic Technology</div>
+        <div class="edu-item__school">Columbus Community College</div>
+      </div>
+      <div class="edu-item__years">2014</div>
+    </div>
+
+    <div class="honors" style="margin-top:28px;">
+      <h3 style="font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; color:var(--line-academic); text-transform:uppercase; margin-bottom:6px;">Certifications &amp; Honors</h3>
+      <ul>
+        <li>Microsoft Certified: PL-400 Power Platform Developer</li>
+        <li>NSF Summer Research 2021</li>
+        <li>AugSTEM Scholarship 2020 – 2022</li>
+        <li>McNair Scholars Program 2021 – Present</li>
+        <li>Dean's List: 2020, 2021</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="section">
+    <p class="section__eyebrow"><span class="dot" style="--accent:#B9C2D6"></span>06 — INTERCHANGE</p>
+    <h2 class="section__title">Let's talk</h2>
+    <p style="color:#D7DCE6; max-width:60ch;">All lines end here. Reach out if you're hiring for a full-stack or software engineering role — I'd like to hear about it.</p>
+    <div class="contact-grid">
+      <a href="mailto:maslahs.muse@gmail.com">maslahs.muse@gmail.com</a>
+      <a href="tel:5073233864">507-323-3864</a>
+      <a href="https://linkedin.com/in/maslah-muse" target="_blank" rel="noopener">linkedin.com/in/maslah-muse</a>
+      <span>Richfield, MN</span>
+    </div>
+    <div class="interchange">
+      <span style="background:var(--line-work)"></span>
+      <span style="background:var(--line-academic)"></span>
+      <span style="background:var(--line-projects)"></span>
+      <span style="background:var(--line-skills)"></span>
+    </div>
+  </div>
+</section>
+
+<footer class="tiny">MASLAH ALI — FULL-STACK WEB DEVELOPER</footer>
+
+<script>
+  // reveal-on-scroll (progressive enhancement: content is visible by default;
+  // JS only adds the hidden state, so nothing depends on JS to be seen)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.12});
+    document.querySelectorAll('main .section, .contact').forEach(el=>{
+      el.classList.add('js-hidden');
+      io.observe(el);
+    });
+  }
+
+  // respect reduced motion for the SVG tracking animation
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('svg').forEach(svg=>{
+      if (svg.pauseAnimations) svg.pauseAnimations();
+    });
+  }
+</script>
+
+</body>
+</html>
